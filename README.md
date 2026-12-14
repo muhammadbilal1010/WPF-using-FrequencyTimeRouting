@@ -37,19 +37,19 @@ ETTh1 and ETTh2 are the hourly Electricity Transformer Temperature (ETT) benchma
 
 ## Results
 
-Running the script trains one model per horizon and prints test **MSE** and **MAE** for T = 96, 192, 336 and 720, followed by the average across horizons, in this format:
+Real run on ETTh1 (L = 336, K = full, batch 32, lr 0.005, early stopping patience 12). Metrics are on the standardised scale. Full details, per-horizon training logs and the complete console output are in [`results.md`](results.md) and [`output.txt`](output.txt).
 
-```text
-=== RouteTS on ETTh1 : Summary ===
-Horizon		MSE		MAE
-96		...		...
-192		...		...
-336		...		...
-720		...		...
-Average		...		...
-```
+| Horizon | Test MSE | Test MAE |
+|---:|---:|---:|
+| 96 | **0.4455** | **0.4618** |
+| 192 | 0.4898 | 0.4906 |
+| 336 | 0.5362 | 0.5217 |
+| 720 | 0.6804 | 0.6132 |
+| **Average** | **0.5380** | **0.5218** |
 
-No pre-computed result table is stored in this repository — the metrics are produced by running the code, so the numbers always match the exact code and data in the repo.
+![Test MSE and MAE by forecast horizon](images/results-by-horizon.png)
+
+![MATLAB Command Window output](images/output-screenshot.png)
 
 ## Repository Structure
 
@@ -59,8 +59,12 @@ WPF-using-FrequencyTimeRouting/
 ├── ETTh1.csv                # ETT hourly dataset 1 (used by the script)
 ├── ETTh2.csv                # ETT hourly dataset 2 (included for the same experiment)
 ├── images/
-│   ├── architecture.png     # Frequency-time routing architecture diagram
-│   └── dataset-overview.png # ETTh1 / ETTh2 oil temperature overview
+│   ├── architecture.png       # Frequency-time routing architecture diagram
+│   ├── dataset-overview.png   # ETTh1 / ETTh2 oil temperature overview
+│   ├── results-by-horizon.png # Test MSE / MAE chart by horizon
+│   └── output-screenshot.png  # MATLAB Command Window output screenshot
+├── results.md                 # Results tables and per-horizon training details
+├── output.txt                 # Complete MATLAB console output of the run
 ├── README.md
 └── .gitignore
 ```
