@@ -1,0 +1,42 @@
+Loaded ETTh1 : 17420 timesteps, 7 channels
+
+=== RouteTS Configuration ===
+Lookback L = 336 | Horizons = [96 192 336 720] | K = full
+Batch/LR/Epochs/Patience = 32 / 0.005 / 100 / 12
+
+
+========== Horizon T = 96 ==========
+Samples   : train=11763, val=1311, test=3053
+  Epoch   1 : train=0.6127  val=0.3674
+  Epoch  10 : train=0.3760  val=0.3738
+  Early-stop at epoch 14 (best val=0.3646)
+Test MSE = 0.4455 | MAE = 0.4618
+
+========== Horizon T = 192 ==========
+Samples   : train=11667, val=1215, test=2957
+  Epoch   1 : train=0.5577  val=0.3924
+  Epoch  10 : train=0.4546  val=0.3936
+  Early-stop at epoch 15 (best val=0.3907)
+Test MSE = 0.4898 | MAE = 0.4906
+
+========== Horizon T = 336 ==========
+Samples   : train=11523, val=1071, test=2813
+  Epoch   1 : train=0.6003  val=0.3813
+  Epoch  10 : train=0.5307  val=0.3900
+  Early-stop at epoch 13 (best val=0.3813)
+Test MSE = 0.5362 | MAE = 0.5217
+
+========== Horizon T = 720 ==========
+Samples   : train=11139, val=687, test=2429
+  Epoch   1 : train=0.7857  val=0.4058
+  Epoch  10 : train=0.6804  val=0.4065
+  Early-stop at epoch 14 (best val=0.4000)
+Test MSE = 0.6804 | MAE = 0.6132
+
+=== RouteTS on ETTh1 : Summary ===
+Horizon		MSE		MAE
+96		0.4455		0.4618
+192		0.4898		0.4906
+336		0.5362		0.5217
+720		0.6804		0.6132
+Average		0.5380		0.5218
