@@ -1,0 +1,17 @@
+# MATLAB autosave and backup files
+*.asv
+*.m~
+*.autosave
+
+# MATLAB code generation / Simulink cache
+slprj/
+sccprj/
+codegen/
+*.slxc
+
+# Trained model checkpoints (regenerate by running the script)
+*.mat
+
+# OS files
+.DS_Store
+Thumbs.db
